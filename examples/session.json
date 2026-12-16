@@ -1,0 +1,69 @@
+{
+  "format": "aimms/2.0-draft.1",
+  "view": "working",
+  "revision": 2,
+  "works": [
+    {
+      "id": "work-01",
+      "neurointerface": {
+        "status": "used",
+        "declared_by": "actor-01"
+      }
+    }
+  ],
+  "contributions": [
+    {
+      "id": "part-01",
+      "participant": "actor-01",
+      "target": "recording-01",
+      "stage": "performance",
+      "actor_kind": "person",
+      "generative_ai": "not_used",
+      "neurointerface": {
+        "status": "used",
+        "uses": [
+          {
+            "role": "instrument_control",
+            "output": "MIDI",
+            "ai_decoding": "used"
+          }
+        ]
+      }
+    },
+    {
+      "id": "part-02",
+      "participant": "actor-02",
+      "target": "recording-02",
+      "stage": "editing",
+      "actor_kind": "person",
+      "generative_ai": "used",
+      "neurointerface": {
+        "status": "used"
+      }
+    },
+    {
+      "id": "part-03",
+      "participant": "actor-03",
+      "target": "work-01",
+      "stage": "arrangement",
+      "actor_kind": "person",
+      "neurointerface": {
+        "status": "undisclosed"
+      }
+    }
+  ],
+  "recordings": [
+    {
+      "id": "recording-01",
+      "works": [
+        "work-01"
+      ]
+    },
+    {
+      "id": "recording-02",
+      "works": [
+        "work-01"
+      ]
+    }
+  ]
+}

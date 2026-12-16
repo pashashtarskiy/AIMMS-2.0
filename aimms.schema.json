@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AIMMS 2.0 draft 1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "aimms/2.0-draft.1"
+    },
+    "view": {
+      "enum": [
+        "working",
+        "public"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "works": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^work-[0-9]{2,6}$",
+            "maxLength": 11
+          },
+          "neurointerface": {
+            "$ref": "#/$defs/workClaim"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    "recordings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/recording"
+      }
+    },
+    "contributions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/contribution"
+      }
+    }
+  },
+  "required": [
+    "format",
+    "view",
+    "revision",
+    "works",
+    "contributions"
+  ],
+  "$defs": {
+    "status": {
+      "enum": [
+        "used",
+        "not_used",
+        "unknown",
+        "undisclosed"
+      ]
+    },
+    "recording": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^recording-[0-9]{2,6}$",
+          "maxLength": 16
+        },
+        "works": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "pattern": "^work-[0-9]{2,6}$",
+            "maxLength": 11
+          }
+        }
+      },
+      "required": [
+        "id",
+        "works"
+      ]
+    },
+    "workClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "declared_by": {
+          "type": "string",
+          "pattern": "^actor-[0-9]{2,6}$",
+          "maxLength": 12
+        }
+      },
+      "required": [
+        "status",
+        "declared_by"
+      ]
+    },
+    "use": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "performance",
+            "instrument_control",
+            "selection",
+            "editing",
+            "sound_control"
+          ]
+        },
+        "output": {
+          "enum": [
+            "MIDI",
+            "audio",
+            "control"
+          ]
+        },
+        "ai_decoding": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "required": [
+        "role"
+      ]
+    },
+    "neuro": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "uses": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/use"
+          }
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "if": {
+        "required": [
+          "uses"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "used"
+          }
+        }
+      }
+    },
+    "contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^part-[0-9]{2,6}$",
+          "maxLength": 11
+        },
+        "participant": {
+          "type": "string",
+          "pattern": "^actor-[0-9]{2,6}$",
+          "maxLength": 12
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^(work|recording)-[0-9]{2,6}$",
+          "maxLength": 16
+        },
+        "stage": {
+          "enum": [
+            "composition",
+            "lyrics",
+            "arrangement",
+            "performance",
+            "recording",
+            "editing",
+            "mixing",
+            "mastering",
+            "selection"
+          ]
+        },
+        "actor_kind": {
+          "enum": [
+            "person",
+            "system"
+          ]
+        },
+        "generative_ai": {
+          "$ref": "#/$defs/status"
+        },
+        "assistive_ai": {
+          "$ref": "#/$defs/status"
+        },
+        "neurointerface": {
+          "$ref": "#/$defs/neuro"
+        }
+      },
+      "required": [
+        "id",
+        "participant",
+        "target",
+        "stage",
+        "actor_kind"
+      ]
+    }
+  }
+}

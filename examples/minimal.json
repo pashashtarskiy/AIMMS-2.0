@@ -1,0 +1,19 @@
+{
+  "format": "aimms/2.0-draft.1",
+  "view": "working",
+  "revision": 1,
+  "works": [
+    {
+      "id": "work-01"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "part-01",
+      "participant": "actor-01",
+      "target": "work-01",
+      "stage": "composition",
+      "actor_kind": "person"
+    }
+  ]
+}
